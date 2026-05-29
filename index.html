@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tính Lương Giáo Viên</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif;}
+body{margin:0;background:#f4f6f9;display:flex;justify-content:center;align-items:center;min-height:100vh;padding:20px;}
+.container{width:1100px;background:white;border-radius:16px;overflow:hidden;box-shadow:0 8px 25px rgba(0,0,0,0.15);display:grid;grid-template-columns:1fr 1fr;}
+.left{padding:30px;background:#1e88e5;color:white;}
+.right{padding:30px;}
+h1{margin-top:0;font-size:28px;text-align:center;}
+h2{text-align:center;color:#1e88e5;margin-top:0;}
+label{display:block;margin-top:18px;margin-bottom:8px;font-weight:bold;}
+select,input{width:100%;padding:12px;border-radius:10px;border:none;font-size:16px;}
+button{width:100%;margin-top:25px;padding:14px;border:none;border-radius:12px;background:#ff9800;color:white;font-size:18px;font-weight:bold;cursor:pointer;transition:0.2s;}
+button:hover{background:#fb8c00;}
+.note{text-align:center;margin-top:15px;font-size:14px;line-height:1.6;}
+.result-box{background:#f5f5f5;border-radius:14px;padding:25px;height:100%;}
+.salary{text-align:left;font-size:30px;font-weight:bold;color:#2e7d32;margin-top:20px;line-height:1.5;}
+.info{margin-top:10px;line-height:1.8;text-align:left;}
+.info p{display:flex;justify-content:space-between;gap:20px;border-bottom:1px solid #ddd;padding:8px 0;margin:0;}
+.info span{font-weight:bold;text-align:right;min-width:180px;}
+.red{color:red;}
+@media (max-width:768px){.container{width:100%;grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<div class="container">
+    <div class="left">
+        <h1>Tính lương tham khảo<br>NĐ 182/2026/NĐ-CP</h1>
+        <center><i> (Phát triển bởi phụ huynh em <B>Hà Tiểu Mỹ</B>-khuonlung-tuyenquang)</i></center> 
+        <label>Lương cơ sở:</label>
+        <select id="luongCoSo">
+            <option value="2340000">2,340,000 VNĐ (Hiện hành)</option>
+            <option value="2530000">2,530,000 VNĐ (Dự kiến tăng)</option>
+        </select>
+        <label>Hệ số lương (VD: 2.34, 4.98)</label>
+        <input type="number" id="heSoLuong" value="0" step="0.01" min="0" />
+        <label>Hệ số Chức vụ (VD: 0.2)</label>
+        <input type="number" id="heSoChucVu" value="0" step="0.01" min="0" />
+        <label>Hệ số Trách nhiệm:</label> 
+        <input type="number" id="heSoTrachNhiemBT" value="0" step="0.01" min="0" />
+        <label>Phụ cấp thâm niên nhà giáo (%):</label>
+        <input type="number" id="thamNien" value="0" step="1" min="0" />
+        <label>Phụ cấp thâm niên vượt khung (%):</label>
+        <input type="number" id="vuotKhung" value="0" step="1" min="0" />
+        <label>Hệ số phụ cấp khu vực:</label> 
+        <select id="heSoKhuVuc">
+            <option value="0">0</option>
+            <option value="0.1">0.1</option>
+            <option value="0.2">0.2</option>
+            <option value="0.3">0.3</option>
+            <option value="0.4">0.4</option>
+            <option value="0.5">0.5</option>
+            <option value="0.6">0.6</option>
+            <option value="0.7">0.7</option>
+        </select>
+        <label>Hệ số thu hút ĐBKK(%):</label>
+        <input type="number" id="heSoThuHut" value="0" step="1" min="0" />
+        <label>Hệ số ưu đãi nghề ĐBKK(%):</label>
+        <input type="number" id="heSoUuDaiNghe" value="0" step="1" min="0" />
+        <label>Hệ số lâu năm (ĐBKK):</label>
+        <select id="heSoLauNam">
+            <option value="0">0</option>
+            <option value="0.5">0.5 (Từ đủ 5 năm đến dưới 10 năm)</option>
+            <option value="0.7">0.7 (Từ đủ 10 năm đến dưới 15 năm)</option>
+            <option value="1.0">1.0 Từ đủ 15 năm trở lên </option>
+        </select>
+        <label>PC Công tác / Đối tượng NĐ 182</label>
+        <select id="uuDai" onchange="toggleCustomUuDai()">
+            <option value="0">Ấn để chọn</option>
+            <option value="20">20% - Nhân sự hỗ trợ giáo dục</option>
+            <option value="25">25% - GV đại học...</option>
+            <option value="30">30% - GV dạy trong trường Cao đẳng...</option>
+            <option value="35">35% - GV địa bàn các xã khu vực I, II...</option>
+            <option value="40">40% - GV THCS, THPT...</option>
+            <option value="45">45% - GV Mầm non, Tiểu học khu vực I,II...</option>
+            <option value="60">60% - GV PTDT Bán trú khu vực I,II...</option>
+            <option value="70">70% - GV ở vùng đặc biệt khó khăn</option>
+            <option value="80">80% - GV,CBQL Trường DTNT, THPT chuyên...</option>
+            <option value="custom">Nhập mức % riêng...</option>
+        </select>
+        <input type="number" id="customUuDai" placeholder="Nhập % ưu đãi riêng" style="display:none; margin-top:10px;" min="0" />
+        <button onclick="tinhLuong()">TÍNH LƯƠNG</button>
+        <div class="note">TMTL v1.0.05.05.26<br>Góp ý, báo lỗi: <i>tieumy2022tq@gmail.com</i></div>
+    </div>
+    <div class="right">
+        <div class="result-box">
+            <h2>KẾT QUẢ THAM KHẢO</h2>
+            <div class="info" id="ketQuaChiTiet" style="display:none;">
+                <p><strong>Lương cơ bản:</strong><span id="kqLuongCoBan">0 VNĐ</span></p>
+                <p><strong>PC chức vụ:</strong><span id="kqChucVu">0 VNĐ</span></p>
+                <p><strong>PC Trách nhiệm BT:</strong> <span id="kqTrachNhiemBT">0 VNĐ</span></p>
+                <p><strong>PC thâm niên nghề:</strong><span id="kqThamNien">0 VNĐ</span></p>
+                <p><strong>PC vượt khung:</strong><span id="kqVuotKhung">0 VNĐ</span></p>
+                <p><strong>PC khu vực:</strong><span id="kqKhuVuc">0 VNĐ</span></p>
+                <p><strong>PC Thu hút:</strong><span id="kqThuHut">0 VNĐ</span></p>
+                <p><strong>PC ưu đãi nghề:</strong><span id="kqUuDaiNghe">0 VNĐ</span></p>
+                <p><strong>PC lâu năm:</strong><span id="kqLauNam">0 VNĐ</span></p>
+                <p><strong>PC Công tác / Đối tượng NĐ 182:</strong><span id="kqUuDai">0 VNĐ</span></p>
+                <hr>
+                <p><strong>Tổng Thu Nhập:</strong><span id="kqTongThuNhap">0 VNĐ</span></p>
+                <p><strong class="red">Trừ BHXH, BHYT (10.5%):</strong><span id="kqBaoHiem">0 VNĐ</span></p>
+            </div>
+            <div class="salary" id="tongLuong">Vui lòng nhập hệ số rồi ấn vào "Tính Lương" hoặc "ENTER"</div>
+        </div>
+    </div>
+</div>
+
+<script src="app.min.js"></script>
+</body>
+</html>
